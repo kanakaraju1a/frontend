@@ -3035,6 +3035,44 @@ const INFO_PAGE_CONTENT = {
   },
 };
 
+const ACCESS_PDF_PRIVACY_SECTIONS = [
+  ["Information Collection and Use", "Access PDF: Document Studio operates 100% offline. We do not collect, store, transmit, share, or sell personal data, usage analytics, device identifiers, location data, or document contents to external servers or third parties."],
+  ["Document and File Access (Device Storage Permissions)", "To discover, view, read, merge, split, compress, rotate, unlock, and organize PDF, Word (.docx/.doc), and Excel (.xlsx/.xls) files, the app requests access to device storage, including Read/Write External Storage and All Files Access (MANAGE_EXTERNAL_STORAGE) on Android. Files are accessed and processed locally on your device and never leave it."],
+  ["Camera Permission (Document Scanner and OCR)", "If you choose to use the built-in Camera Document Scanner, the app requests camera access solely to capture document images and perform local OCR and PDF conversion. Captured images are saved only to local storage."],
+  ["Third-Party SDKs, Ads, and Analytics", "Access PDF: Document Studio contains no advertising SDKs, third-party analytics trackers, or user profiling tools."],
+  ["Data Security and Retention", "Documents and app data, including local folders, bookmarks, and reading progress, remain on your device. You retain control over your files. Uninstalling the app removes the app's local storage data."],
+  ["Children's Privacy", "Access PDF: Document Studio does not knowingly collect personal information from anyone, including children under the age of 13."],
+  ["Changes to This Privacy Policy", "Kanaka Raju may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date."],
+  ["Contact Us", "For questions or concerns about this Privacy Policy or Access PDF: Document Studio, contact Kanaka Raju at enjoytech8@gmail.com."],
+];
+
+function AccessPdfPrivacyPolicy() {
+  return (
+    <section id="access-pdf" style={{ marginTop: 36 }}>
+      <h2 style={{ fontFamily: T.font.display, fontSize: 30, color: T.color.dark, margin: "0 0 12px" }}>Access PDF: Document Studio Privacy Policy</h2>
+      <p style={{ fontFamily: T.font.body, fontSize: 14, color: T.color.mid, lineHeight: 1.7 }}>
+        Effective Date: December 19, 2026<br />
+        App Name: Access PDF: Document Studio (Access PDF)<br />
+        Package Name: com.pocketpdf.reader<br />
+        Developer: Kanaka Raju<br />
+        Contact: <a href="mailto:enjoytech8@gmail.com">enjoytech8@gmail.com</a>
+      </p>
+      <p style={{ fontFamily: T.font.body, fontSize: 14, color: T.color.mid, lineHeight: 1.7 }}>
+        Kanaka Raju ("we", "our", or "us") built Access PDF: Document Studio as an offline document viewer, scanner, and PDF utility app. This policy explains how the app handles user information and device permissions.
+      </p>
+      <div style={{ display: "grid", gap: 12 }}>
+        {ACCESS_PDF_PRIVACY_SECTIONS.map(([title, text], index) => (
+          <div key={title} style={{ background: T.color.surface, border: `1px solid ${T.color.border}`, borderRadius: T.radius.md, padding: "20px 22px" }}>
+            <h3 style={{ fontFamily: T.font.body, fontSize: 16, color: T.color.dark, margin: "0 0 8px" }}>{index + 1}. {title}</h3>
+            <p style={{ fontFamily: T.font.body, fontSize: 14, color: T.color.mid, lineHeight: 1.7, margin: 0 }}>{text}</p>
+            {title === "Contact Us" && <a href="mailto:enjoytech8@gmail.com">Email enjoytech8@gmail.com</a>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function InfoPage({ page }) {
   const content = INFO_PAGE_CONTENT[page] || INFO_PAGE_CONTENT[P.PRIVACY];
   return (
@@ -3051,6 +3089,7 @@ function InfoPage({ page }) {
           </div>
         ))}
       </div>
+      {page === P.PRIVACY && <AccessPdfPrivacyPolicy />}
     </div>
   );
 }
